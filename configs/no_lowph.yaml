@@ -1,0 +1,4 @@
+feature_mode: Base412
+input_dim: 412
+depth: 1
+seed: 2024

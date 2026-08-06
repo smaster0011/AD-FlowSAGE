@@ -1,0 +1,4 @@
+feature_mode: Full435
+input_dim: 435
+depth: 1
+seed: 2024

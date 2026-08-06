@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the associated manuscript."
+title: "AD-FlowSAGE reference implementation and formal experiment archive"
+type: software
+version: 1.0.3
+date-released: 2026-08-06
+license: BSD-3-Clause
+authors:
+  - family-names: Tian
+    given-names: Le
+    email: tianle@bucea.edu.cn
+    orcid: "https://orcid.org/0000-0002-8639-2476"
+  - family-names: Shi
+    given-names: Mutian
+    email: mutianshi1018@foxmail.com
+  - family-names: Guo
+    given-names: Maozu
+    email: guomaozu@bucea.edu.cn
+  - family-names: Duan
+    given-names: Ran
+    email: duanran@bucea.edu.cn
+preferred-citation:
+  type: article
+  title: "AD-FlowSAGE: Adaptive directional-flow graph learning for gene regulatory network inference"
+  year: 2026
+  authors:
+    - family-names: Tian
+      given-names: Le
+    - family-names: Shi
+      given-names: Mutian
+    - family-names: Guo
+      given-names: Maozu
+    - family-names: Duan
+      given-names: Ran
