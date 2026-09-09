@@ -1,6 +1,0 @@
-variant,canonical_method_id,feature_mode,input_dim,depth,persistent_graph_builds,shared_flow_mlp,shared_compatibility_mlp,shared_message_projection,single_factor
-Expr293,P20_EXPR293,Expr293,293,1,1,True,True,True,input block
-PermutedLowPH435,P20_PERMUTED_LOWPH435,PermutedLowPH435,435,1,1,True,True,True,input block
-Depth0,P20_DEPTH0,Full435,435,0,1,True,True,True,propagation depth
-Depth2,P20_DEPTH2,Full435,435,2,1,True,True,True,propagation depth
-Depth3,P20_DEPTH3,Full435,435,3,1,True,True,True,propagation depth

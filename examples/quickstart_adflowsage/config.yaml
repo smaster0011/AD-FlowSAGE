@@ -1,0 +1,7 @@
+{
+  "seed": 2024,
+  "epochs": 2,
+  "learning_rate": 0.01,
+  "hidden_dim": 12,
+  "top_k_per_source": 2
+}

@@ -1,1 +1,3 @@
-Use small synthetic arrays only; no formal checkpoint is included.
+# Examples
+
+Use `quickstart_adflowsage` for the bounded synthetic AD-FlowSAGE execution path.

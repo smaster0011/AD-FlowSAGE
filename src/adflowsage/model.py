@@ -24,7 +24,6 @@ class ADFlowSAGEV2Torch(nn.Module):
         self.propagation = SharedReceiverCenteredPropagation(config.hidden_dim)
         self.direction = AntisymmetricDirectionHead(config.hidden_dim)
         self.raw_edge_predictor = RawEdgePredictor(config.hidden_dim)
-        self.route_b_status = "NOT_IMPLEMENTED_HISTORICAL_DIAGNOSTIC"
         self.refinement_count = config.refinement_count
         self.flow_call_count = 0
         self.attention_call_count = 0
@@ -82,8 +81,6 @@ class ADFlowSAGEV2Torch(nn.Module):
                 "edge_score": edge_score,
                 "directed_score": edge_score * pdir,
             }
-        if self.config.route == "ROUTE_B_HISTORICAL_DIAGNOSTIC":
-            raise NotImplementedError("Route-B status = NOT_IMPLEMENTED_HISTORICAL_DIAGNOSTIC")
         initial = self._flow(h0, candidate_edges)
         graph_edges = train_positive_edges if persistent_graph_edges is None else persistent_graph_edges
         graph_audit = []

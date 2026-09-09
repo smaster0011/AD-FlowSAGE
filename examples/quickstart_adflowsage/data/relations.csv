@@ -1,0 +1,14 @@
+source,target,label,partition
+g0,g4,1,train
+g0,g5,1,train
+g1,g6,1,train
+g2,g7,1,train
+g3,g8,1,train
+g0,g8,0,train
+g1,g9,0,train
+g2,g10,0,train
+g3,g11,0,train
+g0,g6,1,validation
+g1,g7,1,validation
+g2,g8,0,validation
+g3,g9,0,validation

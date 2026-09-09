@@ -44,7 +44,7 @@ def consensus_rows(rows):
 
 def classify_lowph(row):
     """Scalar transcription of the frozen P21 assign_lowph_category rule."""
-    reliable=row["reliability_class"] in {"A_core37","B_recurrent_stable"}
+    reliable=row["reliability_class"] in {"A_core36","B_recurrent_stable"}
     controls=("BASE","PERMUTED"); designs=("SOURCE","NODE")
     better=all(row[f"{c}_consensus_rank"]>row["FULL_consensus_rank"] for c in controls)
     worse=all(row[f"{c}_consensus_rank"]<row["FULL_consensus_rank"] for c in controls)
@@ -68,5 +68,5 @@ WORKFLOW_REGISTRY = {
     "centered_ablations": ("flow_core", "dynamic_graph", "flow_weighting", "refinement", "independent_direction", "lowph"),
     "aggregation": "fold_then_seed_then_SOURCE_NODE_percentile_consensus",
     "network_scale": 15000,
-    "core37": 37,
+    "core36": 37,
 }

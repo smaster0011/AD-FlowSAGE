@@ -1,17 +1,14 @@
 # Method-to-code map
 
-| Manuscript component | Release location | Reproduction scope |
+| Manuscript component | Release location | Scope |
 |---|---|---|
-| Shared receiver-centered propagation | `src/adflowsage/propagation.py` | portable implementation and tests |
-| Refined edge score and loss on `s1` | `src/adflowsage/inference.py`, `losses.py`, `formal_workflows.py` | portable implementation and tests |
-| Antisymmetric direction scoring | `src/adflowsage/direction.py` | portable implementation and tests |
-| Dynamic Top-K and held-out guards | `model.py`, `persistent_graph.py`, `leakage_guards.py` | portable fixture and validation implementation |
-| SOURCE/NODE split records | protocol assets and companion data release | full frozen manifests and leakage validation |
-| Feature, depth, ablation, and matched-input registry | `configs/`, protocol assets, `formal_workflows.py` | grid manifest and archived formal sources; full grid not rerun |
-| Pearson | `formal_portable/run_baselines.py` | executable on released data |
-| GENIE3-style tree baseline | `formal_portable/run_baselines.py` | bounded executable smoke workflow; formal results are frozen in data release |
-| GCLink-adapted and GRANet-adapted | comparison records only | third-party implementations not redistributed |
-| Fold/seed/design consensus | `formal_portable/aggregation.py`, archived P21 scripts | portable reference utilities plus frozen result validation |
-| K*=15,000, reliability, Core37, low-pH categories | `formal_portable/network.py`, archived P21 scripts | frozen-network and hash validation |
-| Figures 2–5, S1 Fig, S2 Fig | companion figure source tables | final artwork frozen; source-summary utilities are not exact reconstructions |
-| Figure 1 | `frozen_manuscript_figures/` | frozen author architecture artwork |
+| Node encoding | `src/adflowsage/node_encoder.py` | public implementation and tests |
+| Ordered flow | `flow_energy.py`, `ordered_flow.py` | public implementation and tests |
+| Persistent graph and guards | `persistent_graph.py`, `leakage_guards.py` | public implementation and tests |
+| Receiver-centered propagation | `propagation.py` | public implementation and tests |
+| Refinement and direction | `model.py`, `direction.py`, `losses.py` | public implementation and true quickstart |
+| SOURCE/NODE train-validation splits | `data_splits/` | direct rows, hashes, negatives, held-out entities |
+| Canonical reconstruction | `scripts/build_canonical_reference.py` | official CC0 Figshare data to the 1,104-row subset |
+| Positive split verification | `scripts/reconstruct_splits.py` | verifies all 20 files without private input |
+| GCLink-adapted and GRANet-adapted | `docs/baseline_protocols.md` | protocol documentation; third-party code omitted |
+| Figure 1-5 | `frozen_manuscript_figures/` | locked manuscript assets |

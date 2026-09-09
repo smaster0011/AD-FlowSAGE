@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adflowsage"
-version = "1.0.3"
-description = "Portable manuscript-aligned AD-FlowSAGE formal implementation"
+version = "1.1.0"
+description = "Manuscript-aligned AD-FlowSAGE implementation"
 readme = "README.md"
 requires-python = ">=3.10,<3.14"
 dependencies = [
@@ -23,20 +23,9 @@ adflowsage-train = "adflowsage.cli:train_main"
 adflowsage-infer = "adflowsage.cli:infer_main"
 adflowsage-assemble = "adflowsage.cli:assemble_main"
 adflowsage-figures = "adflowsage.cli:figures_main"
-adflowsage-validate-formal = "adflowsage.cli:validate_formal_main"
-adflowsage-run-fold = "adflowsage.formal_portable.run_neural:main"
-adflowsage-run-baselines = "adflowsage.formal_portable.run_baselines:main"
-adflowsage-infer-formal = "adflowsage.formal_portable.infer_formal:main"
-adflowsage-run-grid = "adflowsage.cli:run_grid_main"
-adflowsage-aggregate = "adflowsage.formal_portable.aggregation:main"
-adflowsage-build-network = "adflowsage.formal_portable.network:main"
-adflowsage-render-source-data-summaries = "adflowsage.formal_portable.render_source_data_summaries:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-adflowsage = ["protocol_assets/**/*", "protocol_assets/**/**/*", "protocol_assets/**/**/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

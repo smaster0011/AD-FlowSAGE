@@ -1,110 +1,29 @@
-# AD-FlowSAGE v1.0.3
+# AD-FlowSAGE 1.1.0
 
-Reference implementation, registered protocol assets, and frozen-result validation resources for:
+AD-FlowSAGE separates ordered edge support from conditional orientation and uses a persistent training graph for receiver-centered message propagation. The public repository is https://github.com/smaster0011/AD-FlowSAGE.
 
-**AD-FlowSAGE: Adaptive directional-flow graph learning for gene regulatory network inference**
+## Quickstart
 
-## Release scope
-
-This repository contains two complementary records:
-
-1. **Portable reference implementation.** Installable code for the AD-FlowSAGE architecture, grouped-split validation checks, small-scale neural and baseline runs, candidate-subset inference, consensus utilities, and frozen-network validation.
-2. **Formal experiment archive.** The author-written P20/P21 scripts and registered protocol assets used to document the full manuscript experiments. The archived scripts are retained for provenance and may require path adaptation, substantial compute, and the separately released data package.
-
-The release does **not** claim a one-command rerun of the complete fold-by-seed experiment grid. The manuscript-supporting predictions, benchmark tables, split manifests, stable network, figure source tables, and SHA256 records are distributed in the companion data release.
-
-No formal training, full 418,488-candidate rescoring, checkpoint reselection, or network reselection was performed while preparing this release. The 15,000-edge network, 719 nodes, Core37, 2,003 low-pH-supported relations, and manuscript source values remain frozen.
-
-## Installation
+Create an environment with Python 3.10 or later, install the package, and run the synthetic example:
 
 ```bash
-python -m venv .venv
-# Linux/macOS
-.venv/bin/python -m pip install -e ".[test]"
-# Windows
-.venv\\Scripts\\python -m pip install -e ".[test]"
-
-python -m pytest -q
+pip install -e .
+python examples/quickstart_adflowsage/run_example.py --config examples/quickstart_adflowsage/config.yaml
 ```
 
-Supported Python versions: 3.10–3.13. The companion data release is supplied separately and referenced with `--data-root`.
+The example imports `ADFlowSAGEV2Torch` from the installed package, applies the public leakage guards, builds a persistent graph, executes ordered flow, receiver-centered propagation, refinement, the antisymmetric direction head, and the combined loss with direction weight 0.5, then writes directed candidate scores.
 
-## Quick validation with released data
+## Manuscript-scale resources
 
-```bash
-adflowsage-validate-formal --data-root /path/to/AD-FlowSAGE-data
-```
+The study uses 2,633 genes and 435 features. SOURCE- and NODE-grouped validation each use five folds and seeds 2024-2028. No independent outer test set was used. The `data_splits/` directory contains the 1,104-row CC0 canonical subset, all 20 direct positive train/validation split files, positive pair-hash memberships, seed-specific negative edges, and held-out entities. `scripts/build_canonical_reference.py` independently rebuilds the canonical subset from the official CoryneRegNet 7 Figshare archive, and `scripts/reconstruct_splits.py` verifies all positive split files.
 
-This checks gene order, feature dimensions, regulator and gold counts, SOURCE/NODE fold manifests, candidate-space documentation, and pair/reverse leakage guards.
+Rights-restricted feature matrices and low-pH values are not included. See `docs/reproducibility.md`, `docs/data_splits.md`, `PUBLIC_RELEASE_RIGHTS_FINAL_AUDIT.md`, and `THIRD_PARTY_NOTICES.md`.
 
-### Real-data fold dry-run
 
-```bash
-adflowsage-run-fold \
-  --data-root /path/to/AD-FlowSAGE-data \
-  --output-root dryrun \
-  --design SOURCE --fold 0 --seed 2024 \
-  --method ADFlowSAGE --feature-mode Full435 \
-  --depth 1 --ablation FULL --dry-run
-```
+## Release identifiers
 
-The dry-run opens released data, validates held-out-pair exclusions, instantiates the model, and performs a limited forward/loss calculation. It is a verification workflow, not a reproduction of the full manuscript training grid.
-
-### Baseline smoke runs
-
-`adflowsage-run-baselines` supports Pearson scoring and a small GENIE3/ExtraTrees validation run. GCLink-adapted and GRANet-adapted are not redistributed; selecting them returns an explicit third-party dependency message. See `THIRD_PARTY_NOTICES.md`.
-
-### Candidate-subset inference
-
-`adflowsage-infer-formal` accepts explicit checkpoint paths and can validate candidate construction and score a bounded subset. The frozen 418,488-candidate predictions reported in the manuscript are supplied in the data release; no checkpoints are distributed as part of this public code package.
-
-### Frozen network validation
-
-```bash
-adflowsage-build-network \
-  --data-root /path/to/AD-FlowSAGE-data \
-  --output-root network_check --validate-only
-```
-
-This validates the released stable network, Core37, low-pH-supported relations, GraphML, and SIF exports. It does not select a new network scale.
-
-### Source-data summaries
-
-```bash
-adflowsage-render-source-data-summaries \
-  --data-root /path/to/AD-FlowSAGE-data \
-  --output-root summaries
-```
-
-These utilities generate exploratory summaries of released source tables. They do not reconstruct the final manuscript artwork. Frozen main-figure PDFs are included for reference, and figure source tables are in the data release.
-
-## Full experiment record
-
-The full manuscript evaluation used registered feature controls, propagation depths, centered ablations, matched-input methods, five SOURCE folds, five NODE folds, and five random seeds. The release provides:
-
-- formal configurations and protocol assets;
-- fold-specific positives, negatives, direction labels, augmentation candidates, and held-out manifests;
-- byte-preserved author experiment scripts under `legacy_canonical_sources/`;
-- frozen predictions, benchmark results, source tables, and network outputs in the data release.
-
-Re-running the complete grid requires substantial compute and local path adaptation of the archived scripts. The portable workflow is intended for architecture inspection, protocol validation, small-scale execution, and verification of released artifacts.
-
-## Repository layout
-
-- `src/adflowsage/`: portable reference implementation and CLI entry points
-- `configs/`: registered feature and grouped-design configurations
-- `src/adflowsage/protocol_assets/`: split, negative-pool, direction-label, augmentation, and permutation assets
-- `legacy_canonical_sources/`: byte-preserved formal experiment scripts used during the project
-- `tests/`: architecture, leakage, fixture, CLI, and frozen-output tests
-- `docs/`: reproduction scope, method mapping, data expectations, compute requirements, and third-party notices
-- `frozen_manuscript_figures/`: frozen main-figure PDFs for reference
-
-## Licensing and third-party boundary
-
-Author-owned source code is released under the BSD 3-Clause License. See `LICENSE` and `LICENSE_SCOPE.md`.
-
-No GCLink, GRANet, STRING, KEGG, or other third-party source code or raw database files are redistributed. Each external dependency remains governed by its own terms. See `THIRD_PARTY_NOTICES.md` and the companion data release.
-
-## Citation
-
-Use `CITATION.cff`. The preferred citation is the associated manuscript.
+Version: v1.1.0  
+Release date: 2026-09-10  
+GitHub release: https://github.com/smaster0011/AD-FlowSAGE/releases/tag/v1.1.0  
+Software DOI: 10.5281/zenodo.22673944  
+Supporting data DOI: 10.5281/zenodo.22680146

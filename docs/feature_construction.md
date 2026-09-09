@@ -1,0 +1,3 @@
+# Feature construction
+
+The manuscript-scale matrix has 2,633 rows and 435 columns. The expression block contains 293 gene-level summaries retained from 304 publication-defined sets after 11 unstable sets were removed. Processing covers replicate aggregation, log transformation, duplicate-probe aggregation, missing-value handling, and gene-level normalization. The low-pH block contains 23 features from pH 4 measurements at 1, 4, and 24 h and pH 5.5 measurements at 1, 8, and 18 h. The pH 4, 24 h quantity is described as the script-selected effect field because its upstream statistical meaning has not been authenticated. Three PPI summaries and 116 binary KEGG indicators complete the matrix. The exact KEGG release is not asserted.
